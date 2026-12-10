@@ -1,0 +1,71 @@
+# TASK 1 – OSINT INVESTIGATION
+## DNS Enumeration – Controlled Training Data
+
+**Investigation Date:** 10 December 2026  
+**Training Domain:** example.com  
+**Tool Used:** Windows PowerShell – nslookup
+
+### 1. A and AAAA Records
+Command: `nslookup example.com`
+
+Result:
+- IPv4: 104.20.23.154
+- IPv4: 172.66.147.243
+- IPv6: Returned successfully
+
+### 2. MX Records
+Command: `nslookup -type=MX example.com`
+
+Result:
+- MX preference: 0
+- Mail exchanger: (root)
+- Interpretation: Null MX; the domain does not accept email.
+
+### 3. NS Records
+Command: `nslookup -type=NS example.com`
+
+Result:
+- elliott.ns.cloudflare.com
+- hera.ns.cloudflare.com
+
+### 4. TXT Records
+Command: `nslookup -type=TXT example.com`
+
+Results:
+- Domain verification-style token returned.
+- SPF policy: `v=spf1 -all`
+
+### 5. CNAME Lookup
+Command: `nslookup -type=CNAME www.example.com`
+
+Result:
+- An SOA-style response was returned.
+- No CNAME was confirmed.
+
+### 6. SOA Records
+Command: `nslookup -type=SOA example.com`
+
+Results:
+- Primary nameserver: elliott.ns.cloudflare.com
+- Responsible party: dns.cloudflare.com
+- Serial: 2422151317
+- Refresh: 10000 seconds
+- Retry: 2400 seconds
+- Expire: 604800 seconds
+- Default TTL: 1800 seconds
+
+### 7. PTR Lookup
+Command: `nslookup 104.20.23.154`
+
+Result:
+- Non-existent domain response.
+- No PTR record was returned by the resolver.
+
+### Conclusion
+DNS enumeration was performed using the controlled training domain example.com.
+
+The results demonstrate basic DNS record identification and interpretation.
+
+**Scope limitation:** These findings are training data and are not evidence about Nexora Technologies or any Growfinix-provided target.
+
+No active vulnerability testing was performed.
